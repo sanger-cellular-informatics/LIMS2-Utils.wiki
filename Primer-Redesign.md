@@ -82,4 +82,4 @@ I use the [around](https://metacpan.org/pod/Moose::Manual::MethodModifiers#Aroun
 methods used to generate the primers in the parent class.
 
 Added a method to identify runs of 5 or more of the same base ( poly runs ).
-This number was given to me by the lab, may need to modify it?
+This number was given to me by the lab, may need to modify it :question: 
