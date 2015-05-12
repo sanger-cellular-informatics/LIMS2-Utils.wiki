@@ -7,6 +7,7 @@ Originally all the LIMS2::WebApp tests were run using one universal set of fixtu
 The custom data takes a form of multiple csv files, one for each table you need data for, stored in the
 fixture data folder corresponding to the test class you are working on. For example if you were working on
 the LIMS2::Model::Plugin::Crispr module the custom fixture data would be in the following folder:
+
     LIMS2-WebApp/root/static/test/fixtures/LIMS2/t/Model/Plugin/Crispr
 
 ## Test Database Tasks
