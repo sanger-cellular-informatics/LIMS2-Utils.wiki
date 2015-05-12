@@ -38,7 +38,7 @@ Dump all the data in a test database into a folder ( in csv files ), not includi
 fixture_data_helper.pl --db LIMS2_TEST --dump ~/workspace/LIMS2-WebApp/root/static/test/fixtures/LIMS2/t/Model/Plugin/Design
 ```
 
-**NOTE** You may have to update the `%TABLE_NAMES` hash in LIMS2::Utils::TestDatabase to add any new tables.
+:exclamation: **NOTE** You may have to update the `%TABLE_NAMES` hash in LIMS2::Utils::TestDatabase to add any new tables.
 
 ## Fixture Data Generation
 There are multiple fixture data generation methods, each dealing with different sets of data. The 'generation'
@@ -69,7 +69,7 @@ You can optionally specify a well name to just import that well and its ancestor
 fixture_data_plate_wells.pl --plate SEP0029_7 --well A01  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
 ```
 
-**NOTE** The module could deal with all the process types at the time of writing but it will not
+:exclamation: **NOTE** The module could deal with all the process types at the time of writing but it will not
 be able to deal with any new process types without some modifications. To do this you will need to add
 a new subroutine to LIMS2::Utils::FixtureDataLoad::PlateAndWells for any new process types.
 
