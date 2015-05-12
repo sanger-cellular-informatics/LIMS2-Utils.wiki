@@ -78,7 +78,7 @@ to the lab, I do this using this command.
 The 'column_names.txt' file is a list of columns names and allows you to order the columns.
 
 ## Notes
-I use the `around` Moose method modifier to insert the new Primer3 parameters into the
+I use the [around](https://metacpan.org/pod/Moose::Manual::MethodModifiers#Around-modifiers) Moose method modifier to insert the new Primer3 parameters into the
 methods used to generate the primers in the parent class.
 
 Added a method to identify runs of 5 or more of the same base ( poly runs ).
