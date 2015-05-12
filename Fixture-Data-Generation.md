@@ -102,7 +102,7 @@ fixture_data_designs.pl --design 20032  --dest-db LIMS2_SP12 --source-db LIMS2_L
 ```
 
 ### BAC Clones
-Copy over BAC clones, for mouse.
+Copy over BAC clones, for mouse :mouse:.
 Module:  [LIMS2::Utils::FixtureDataLoad::Bacs](https://github.com/htgt/LIMS2-Utils/blob/master/lib/LIMS2/Util/FixtureDataLoad/Bacs.pm).
 Script: [fixture_data_bacs.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/fixture_data_bacs.pl)
 
