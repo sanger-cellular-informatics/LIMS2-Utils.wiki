@@ -46,7 +46,7 @@ of test data is really the copying of some already existing data from a LIMS2 da
 
 Base class for all modules: [LIMS2::Utils::FixtureDataLoad](https://github.com/htgt/LIMS2-Utils/blob/master/lib/LIMS2/Util/FixtureDataLoad.pm).
 
-For all the methods below you must provide a source database ( usually your test database ) and a destination database ( usually LIMS2_LIVE ).
+For all the methods below you must provide a source database and a destination database ( e.g. LIMS2_LIVE :arrow_right: LIMS2_TEST ).
 
 Common options for scripts:
 * --source-db : where to copy data from ( defaults to LIMS2_LIVE )
