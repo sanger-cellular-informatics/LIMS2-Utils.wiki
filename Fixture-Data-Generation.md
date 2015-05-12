@@ -1,5 +1,13 @@
 Set of modules and scripts which help with the setup and generation of [LIMS2::WebApp](https://github.com/htgt/LIMS2-WebApp) test fixture data.
+
+## LIMS2 Fixture Data Overview
+
 Originally all the LIMS2::WebApp tests were run using one universal set of fixture data, currently most tests are still run against this [legacy test data](https://github.com/htgt/LIMS2-WebApp/blob/devel/root/static/test/fixtures/legacy/10-load-fixture-data.sql) but you should try to use custom fixture data when writing new tests.
+
+The custom data takes a form of multiple csv files, one for each table you need data for, stored in the
+fixture data folder corresponding to the test class you are working on. For example if you were working on
+the LIMS2::Model::Plugin::Crispr module the custom fixture data would be in the following folder:
+    LIMS2-WebApp/root/static/test/fixtures/LIMS2/t/Model/Plugin/Crispr
 
 ## Test Database Tasks
 
@@ -103,3 +111,59 @@ fixture_data_bacs.pl --bac RP24-270K21  --dest-db LIMS2_SP12 --source-db LIMS2_L
 
 ## Usage Example
 
+### Loading Well Data
+In this example we are creating some test fixture data based around a PIQ plate well. The tests are for a new utility module LIMS2::Model::Util::Foo.
+
+These are the following steps you need to take:
+
+1 Setup a clean LIMS2 test database, it only has the current reference data in it:
+
+```bash
+fixture_data_helper.pl --db LIMS2_SP12 --clean
+```
+
+2 Now copy over the assembly well along with all this ancestors plus linked design and crisprs.
+
+```bash
+fixture_data_plate_wells.pl --plate PIQ_HUEDQ0015 --well D02  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+3 Now dump the data to the correct test fixture data folder so the test class for the LIMS2::Model::Util::Foo module can load the data.
+
+```bash
+fixture_data_helper.pl --db LIMS2_SP12 --dump ~/workspace/LIMS2-WebApp/root/static/test/fixtures/LIMS2/t/Model/Util/Foo
+```
+
+### Modify Current Custom Test Data
+Lets say you want to add more test fixture data for a already existing test class, in this example we will use
+LIMS2::Model::Util::Crispr.
+
+1 Setup a clean LIMS2 test database, it only has the current reference data in it:
+
+```bash
+fixture_data_helper.pl --db LIMS2_SP12 --clean
+```
+
+2 Load up the current test class data into your database.
+
+```bash
+fixture_data_helper.pl --db LIMS2_SP12 --class LIMS2::Model::Util::Crispr
+```
+
+3 Now add any new data you want, for example a new crispr.
+
+```bash
+fixture_data_crisprs.pl --crispr 1234  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+4 Now dump the new data out into the appropriate folder, it will overwrite the old csv files.
+
+```bash
+fixture_data_helper.pl --db LIMS2_SP12 --dump ~/workspace/LIMS2-WebApp/root/static/test/fixtures/LIMS2/t/Model/Util/Crispr
+```
+
+### Other Data
+You may want test data that is not covered by the helper modules, in this case you have a few options:
+* If its useful add another module to the LIMS2::Utils::FixtureDataLoad namespace to automate the process for yourself and anyone wanting to do this in the future.
+* Use another method to populate the data into your test database ( custom script / LIMS2 API ).
+* Put the data in manually via SQL insert statments.
