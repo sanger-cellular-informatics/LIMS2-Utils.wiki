@@ -60,7 +60,7 @@ use these when redesigning the primers.
 
 ## Usage
 
-The redesign_primers.pl [https://github.com/htgt/LIMS2-Utils/blob/master/bin/redesign_primers.pl] script
+The [redesign_primers.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/redesign_primers.pl) script
 is used to run the LIMS2::Util::QcPrimers::ReDesign module. The script has usage instructions supplied
 which can be accessed using the --help or --man option. A few extra notes on its usage.
 

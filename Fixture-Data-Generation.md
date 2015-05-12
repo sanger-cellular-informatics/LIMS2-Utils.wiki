@@ -38,11 +38,55 @@ fixture_data_helper.pl --db LIMS2_TEST --dump ~/workspace/LIMS2-WebApp/root/stat
 ```
 
 ## Fixture Data Generation
-Fixture data generation methods for:
-* Plate ( and wells ), including all ancestor wells
-* crispr and crispr_pair data
-* design data
-* bac clone data
+There are multiple fixture data generation methods, each dealing with different sets of data.
+For all the methods below you must provide a source database ( usually your test database ) and a destination database ( usually LIMS2_LIVE ).
+
+Common options for scripts:
+* --source-db : where to copy data from ( defaults to LIMS2_LIVE )
+* --dest-db : where to copy data to ( e.g. LIMS2_TEST )
+* --persist  : persist data to destination db ( if not set everything is rolled back within a transaction )
+
+### Plate and Wells
+Given a plate will attempt to copy all the wells on the plate from the source to the destination
+database, recursivly copies all the wells ancestors ( including the base design or crispr ).
+[fixture_data_plate_wells.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/fixture_data_plate_wells.pl)
+
+```bash
+fixture_data_plate_wells.pl --plate SEP0029_7 --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+You can optionally specify a well name to just import that well and its ancestors.
+
+```bash
+fixture_data_plate_wells.pl --plate SEP0029_7 --well A01  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+### Crispr and Crispr Pairs
+Copies over a crispr or crispr pair. Currently the abilty to copy over a crispr group has not been added though it should be easy to add this.
+[fixture_data_crisprs.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/fixture_data_crisprs.pl)
+
+```bash
+fixture_data_crisprs.pl --crispr 1234  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+fixture_data_crisprs.pl --crispr_pair 34  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+### Designs
+Copies over a design, including all its oligos and genotyping primers.
+[fixture_data_designs.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/fixture_data_designs.pl)
+
+```bash
+fixture_data_designs.pl --design 20032  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+### BAC Clones
+Copy over BAC clones, for mouse.
+[fixture_data_bacs.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/fixture_data_bacs.pl)
+
+```bash
+fixture_data_bacs.pl --bac RP24-270K21  --dest-db LIMS2_SP12 --source-db LIMS2_LIVE --persist
+```
+
+## Usage Example
 
 
 ## Issues
