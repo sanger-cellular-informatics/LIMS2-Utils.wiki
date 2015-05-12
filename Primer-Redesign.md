@@ -1,5 +1,3 @@
-# Overview
-
 Redesign primers for designs and crisprs in LIMS2, mainly at the request of the lab staff
 if the current primers in the system failed for whatever reason.
 
@@ -14,7 +12,7 @@ Basic steps taken, for further details read the POD and comments in the modules.
 
 * Design or Crispr
 * Failed primer names
-* Primer project name ( e.g. design_genotyping / crispr_pcr ) 
+* Primer project name ( e.g. design_genotyping / crispr_pcr )
 
 ### Steps
 
@@ -23,7 +21,7 @@ Basic steps taken, for further details read the POD and comments in the modules.
 * Grabs the specified failed primers from the design / crispr.
 * Does some basic checking to make sure the primers are the ones we expect.
     * If two primers given check they are in a pair
-    * Make sure primer names match up to the primer project 
+    * Make sure primer names match up to the primer project
     * etc
 * Calculate region we need to look in / avoid when searching for primers.
     * Pass these as parameters we will send to Primer3
@@ -33,7 +31,7 @@ Basic steps taken, for further details read the POD and comments in the modules.
 ### Output
 
 * New primers stored in LIMS2
-* YAML file with details of primers generated 
+* YAML file with details of primers generated
 
 
 ## Redesign Types
@@ -77,7 +75,7 @@ to the lab, I do this using this command.
      perl LIMS2-Scripts/bin/yaml_to_csv.pl redesign_primers.yaml column_names.txt > redesign_primers.csv
 ```
 
-The 'column_names.txt' file is a list of columns names and allows you to order the columns. 
+The 'column_names.txt' file is a list of columns names and allows you to order the columns.
 
 ## Notes
 I use the `around` Moose method modifier to insert the new Primer3 parameters into the
