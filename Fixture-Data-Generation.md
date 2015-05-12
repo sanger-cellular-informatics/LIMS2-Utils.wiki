@@ -167,4 +167,4 @@ fixture_data_helper.pl --db LIMS2_SP12 --dump ~/workspace/LIMS2-WebApp/root/stat
 You may want test data that is not covered by the helper modules, in this case you have a few options:
 * If its useful add another module to the LIMS2::Utils::FixtureDataLoad namespace to automate the process for yourself and anyone wanting to do this in the future.
 * Use another method to populate the data into your test database ( custom script / LIMS2 API ).
-* Put the data in manually via SQL insert statments.
+* Put the data in manually via SQL insert statments :anguished: .
