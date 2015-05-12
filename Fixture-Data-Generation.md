@@ -38,7 +38,7 @@ Dump all the data in a test database into a folder ( in csv files ), not includi
 fixture_data_helper.pl --db LIMS2_TEST --dump ~/workspace/LIMS2-WebApp/root/static/test/fixtures/LIMS2/t/Model/Plugin/Design
 ```
 
-** Note ** You may have to update the `%TABLE_NAMES` hash in LIMS2::Utils::TestDatabase to add any new tables.
+**NOTE** You may have to update the `%TABLE_NAMES` hash in LIMS2::Utils::TestDatabase to add any new tables.
 
 ## Fixture Data Generation
 There are multiple fixture data generation methods, each dealing with different sets of data. The 'generation'
