@@ -31,8 +31,7 @@ Basic steps taken, for further details read the POD and comments in the modules.
 ### Output
 
 * New primers stored in LIMS2
-* YAML file with details of primers generated
-
+* CSV file with details of primers generated
 
 ## Redesign Types
 
@@ -62,20 +61,18 @@ use these when redesigning the primers.
 
 The [redesign_primers.pl](https://github.com/htgt/LIMS2-Utils/blob/master/bin/redesign_primers.pl) script
 is used to run the LIMS2::Util::QcPrimers::ReDesign module. The script has usage instructions supplied
-which can be accessed using the --help or --man option. A few extra notes on its usage.
+which can be accessed using the --help or --man option.
 
+```
+redesign_primers.pl --debug --dir mouse_redesign --redesign-file crispr_primer_redesign_mouse.csv > mouse_redesign_primers.csv
+```
+
+A few extra notes on its usage:
 * Test out the primer redesign in a development system before running them into live.
 * Be default primers are not persisted, use the --persist-primers option to do this.
 * If redesigning multiple primers use the --redesign-file option.
 
-The output is in YAML format, you will want to convert this to a csv file before sending it back
-to the lab, I do this using this command.
-
-```bash
-     perl LIMS2-Scripts/bin/yaml_to_csv.pl redesign_primers.yaml column_names.txt > redesign_primers.csv
-```
-
-The 'column_names.txt' file is a list of columns names and allows you to order the columns.
+The output is in CSV format, you can send this file to the lab so they can order the primers.
 
 ## Notes
 I use the [around](https://metacpan.org/pod/Moose::Manual::MethodModifiers#Around-modifiers) Moose method modifier to insert the new Primer3 parameters into the
